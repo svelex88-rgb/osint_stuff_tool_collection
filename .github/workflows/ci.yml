@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check whitespace
+        run: git diff --check
+
+      - name: Validate YAML files
+        run: |
+          ruby -e "require 'yaml'; Dir['**/*.{yml,yaml}'].each { |file| YAML.safe_load_file(file, aliases: true) }"
